@@ -1,0 +1,64 @@
+
+*{
+    box-sizing: border-box;
+}
+h1{
+    font-family: "Bebas Neue";
+}
+
+.script-span{
+    font-family: "lost in south";
+    color: white;
+    background-color: #0c9a01;
+}
+
+    .script-h1{
+    font-family: "lost in south";
+    color: #1d1d1d;
+    
+    }
+
+p{
+    font-family: "Montserrat";
+    font-size: 14px;
+}
+a{
+    font-family: "Montserrat";
+    font-weight: normal;
+}
+
+button{
+    font-family: "Montserrat";
+    font-weight: 600;
+}
+
+.review-card{
+    padding: 50px;
+}
+
+
+.lead-span{
+    -webkit-text-fill-color: transparent; /* Makes the text transparent */
+    -webkit-text-stroke-width: 3px; /* Sets the outline width */
+    -webkit-text-stroke-color: #0c9a01; /* Sets the outline color (e.g., black) */
+    color: transparent;
+}
+/* Smooth dropdown animation for mobile */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide {
+    animation: slideDown 0.3s ease-in-out forwards;
+}
+
+#slide-container {
+scrollbar-width: none;        /* Firefox */
+-ms-overflow-style: none;     /* IE & Edge */
+overflow-x: hidden;           /* Disable manual scroll horizontally */
+}
+
+#slide-container::-webkit-scrollbar {
+    display: none;                /* Chrome, Safari */
+}
+

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Seaweed+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>GET STARTED</title>
+</head>
+
+
+<body class="bg-[#f7f7f7] flex flex-col items-center justify-center min-h-screen">
+
+
+<!-------------------------------- FORM SECTION ----------------------------->
+
+  <div class="relative bg-white shadow-2xl rounded-2xl w-[90%] md:w-[60%] lg:w-[50%] p-10 flex flex-col items-center transition-all duration-500 ease-in-out">
+
+    <!-- Logo -->
+    <img src="./images/logo.avif" alt="Fairway Home Mortgage" class="w-32 mb-6">
+
+    <!-- Headings -->
+    <h1 class="text-4xl md:text-5xl font-bold text-center mb-2">START YOUR MORTGAGE PROCESS</h1>
+    <h2 class="text-lg text-gray-600 text-center mb-6">CHECK YOUR QUALIFICATION TODAY.</h2>
+
+    <!-- Progress Circle -->
+    <div class="flex items-center justify-center mb-8">
+      <div id="progressCircle" class="border-4 border-green-500 rounded-full w-16 h-16 flex items-center justify-center text-green-600 font-bold text-lg">
+        0%
+      </div>
+    </div>
+
+    <!-- Question -->
+    <h3 id="questionText" class="text-2xl md:text-3xl font-semibold text-center mb-6 text-green-800">
+      What Can We Help You With?
+    </h3>
+
+    <!-- Options -->
+    <div id="optionContainer" class="flex flex-col md:flex-row gap-4 mb-10">
+      <button id="refinanceBtn" class="border-2 border-gray-300 rounded-md px-8 py-4 hover:border-green-500 hover:bg-green-50 transition-all">
+        <input type="radio" name="option" class="mr-2 accent-green-600">
+        Refinance a home
+      </button>
+
+      <button id="purchaseBtn" class="border-2 border-gray-300 rounded-md px-8 py-4 hover:border-green-500 hover:bg-green-50 transition-all">
+        <input type="radio" name="option" class="mr-2 accent-green-600">
+        Purchase a home
+      </button>
+    </div>
+
+    <!-- Hidden Form -->
+    <form id="finalForm" class="hidden flex flex-col items-center w-full gap-4 transition-all duration-500 ease-in-out">
+      <h3 class="text-2xl font-semibold text-gray-800 mb-4">Great! Let’s Get Some Info</h3>
+      
+      <input type="text" placeholder="Full Name" class="border border-gray-300 rounded-md w-[80%] px-4 py-2 focus:outline-none focus:border-green-500">
+      <input type="email" placeholder="Email Address" class="border border-gray-300 rounded-md w-[80%] px-4 py-2 focus:outline-none focus:border-green-500">
+      <input type="tel" placeholder="Phone Number" class="border border-gray-300 rounded-md w-[80%] px-4 py-2 focus:outline-none focus:border-green-500">
+      
+      <button type="submit" class="bg-green-500 text-white px-6 py-3 rounded-md hover:bg-green-600 transition-all duration-300 mt-4">
+        Submit →
+      </button>
+    </form>
+
+    <!-- Disclaimer -->
+    <p class="text-[12px] text-center text-gray-500 leading-relaxed mt-8">
+      No SSN or Account Creation is Needed to Get Started.<br><br>
+      By entering your contact information, you are providing express written consent for Fairway Independent Mortgage Corporation (“Fairway”) to contact you via telephone, mobile device, text, and email.
+      <br><br>
+      Read our <a href="#" class="text-green-600 underline">Terms of Service</a> and 
+      <a href="#" class="text-green-600 underline">Privacy Policy</a>.
+    </p>
+
+  </div>
+
+  <!------------------------------ TRUST SECTION --------------------------->
+
+  <div class="trust-section text-center">
+    <h1 class="text-7xl font-bold pt-20">Trusted By Happy Homeowners</h1>
+
+    <div class="calculus flex items-center my-20 justify-between">
+      <p>Over <b>25 Years</b> Experience <br><br>
+
+        Over <b>4,500</b> Employees <br><br>
+
+        <b>$27+B</b> 2023 Volume
+      </p>
+      <div class="overall">
+        <div class="reviews outline-1 outline-gray-300 hover:outline-green-400 py-4 px-10 mb-5 rounded-md bg-white relative hover:shadow-xl hover:-translate-y-2 hover:scale-110 transition-all">Over <b>35,000</b> Reviews</div>
+        <div class="reviews outline-1 outline-gray-300 hover:outline-green-400 py-4 px-10 mb-5 rounded-md bg-white relative hover:shadow-xl hover:-translate-y-2 hover:scale-110 transition-all">Over <b>550,000</b> Reviews</div>
+      </div>
+
+      <div class="review-slide">
+
+      </div>
+
+    </div>
+      
+  </div>
+
+  <script>
+    const refinanceBtn = document.getElementById("refinanceBtn");
+    const purchaseBtn = document.getElementById("purchaseBtn");
+    const questionText = document.getElementById("questionText");
+    const optionContainer = document.getElementById("optionContainer");
+    const finalForm = document.getElementById("finalForm");
+    const progressCircle = document.getElementById("progressCircle");
+
+    let currentStep = 0;
+    let currentFlow = "";
+
+    const refinanceQuestions = [
+      "Are you currently working with someone from Fairway?",
+      "What’s your estimated current mortgage balance?",
+      "How soon are you looking to refinance?"
+    ];
+
+    const purchaseQuestions = [
+      "Are you a first-time home buyer?",
+      "What’s your estimated price range?",
+      "When are you planning to purchase?"
+    ];
+
+    function startFlow(flow) {
+      currentFlow = flow;
+      currentStep = 0;
+      showQuestion();
+    }
+
+function showQuestion() {
+  const questions = currentFlow === "refinance" ? refinanceQuestions : purchaseQuestions;
+  const progress = Math.round((currentStep / questions.length) * 100);
+  progressCircle.textContent = `${progress}%`;
+  questionText.textContent = questions[currentStep];
+  
+  optionContainer.innerHTML = `
+    <div class="flex flex-col gap-4 w-full items-center">
+      <input type="text" id="answer" placeholder="Type your answer..." class="border border-gray-300 rounded-md w-[80%] px-4 py-2 focus:outline-none focus:border-green-500">
+      <button id="continueBtn" class="bg-green-500 text-white px-6 py-3 rounded-md hover:bg-green-600 transition-all">Continue →</button>
+    </div>
+  `;
+
+  const continueBtn = document.getElementById("continueBtn");
+  const answer = document.getElementById("answer");
+
+  continueBtn.addEventListener("click", () => {
+    if (answer.value.trim() === "") {
+      alert("Please fill in a valid answer");
+      return;
+    }
+
+    // Store answer if needed:
+    console.log(`Answer ${currentStep + 1}:`, answer.value);
+
+    nextQuestion();
+  });
+}
+
+    function nextQuestion() {
+      currentStep++;
+      const questions = currentFlow === "refinance" ? refinanceQuestions : purchaseQuestions;
+
+      if (currentStep < questions.length) {
+        showQuestion();
+      } else {
+        showFinalForm();
+      }
+    }
+
+    function showFinalForm() {
+      questionText.textContent = "Perfect! Let’s finalize your info.";
+      optionContainer.classList.add("hidden");
+      finalForm.classList.remove("hidden");
+      finalForm.classList.add("flex");
+      progressCircle.textContent = "100%";
+    }
+
+    refinanceBtn.addEventListener("click", () => startFlow("refinance"));
+    purchaseBtn.addEventListener("click", () => startFlow("purchase"));
+  </script>
+
+</body>
+</html>
